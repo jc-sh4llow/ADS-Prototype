@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Management</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #e8e8e8;
+            padding: 20px;
+        }
+        
+        .form-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: #f0f0f0;
+            border: 2px solid #8b8b8b;
+            box-shadow: 3px 3px 8px rgba(0,0,0,0.3);
+        }
+        
+        .toolbar {
+            background: linear-gradient(to bottom, #f5f5f5, #d8d8d8);
+            border-bottom: 1px solid #999;
+            padding: 8px;
+            display: flex;
+            gap: 5px;
+        }
+        
+        .toolbar-btn {
+            padding: 6px 12px;
+            background: linear-gradient(to bottom, #ffffff, #e0e0e0);
+            border: 1px solid #999;
+            cursor: pointer;
+            font-size: 12px;
+            border-radius: 3px;
+        }
+        
+        .toolbar-btn:hover {
+            background: linear-gradient(to bottom, #f0f0f0, #d0d0d0);
+        }
+        
+        .form-title {
+            background: linear-gradient(to right, #0066cc, #004999);
+            color: white;
+            padding: 10px 15px;
+            font-size: 16px;
+            font-weight: bold;
+            border-bottom: 2px solid #003366;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-container {
+            height: 40px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-container img {
+            height: 100%;
+            width: auto;
+        }
+        
+        .form-body {
+            padding: 20px;
+            background: #f0f0f0;
+            position: relative;
+        }
+        
+        .watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0.08;
+            pointer-events: none;
+            z-index: 10;
+        }
+        
+        .watermark img {
+            width: 900px;
+            height: auto;
+            max-width: 90%;
+        }
+        
+        .section {
+            background: white;
+            border: 1px solid #999;
+            margin-bottom: 15px;
+            padding: 15px;
+            position: relative;
+            z-index: 11;
+        }
+        
+        .section-header {
+            background: linear-gradient(to bottom, #e8e8e8, #d0d0d0);
+            border: 1px solid #999;
+            padding: 8px 12px;
+            margin: -15px -15px 15px -15px;
+            font-weight: bold;
+            color: #333;
+            font-size: 13px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px 30px;
+            margin-bottom: 12px;
+        }
+        
+        .form-field {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .form-field label {
+            min-width: 100px;
+            font-size: 12px;
+            font-weight: 500;
+            color: #333;
+        }
+        
+        .form-field input,
+        .form-field select {
+            flex: 1;
+            padding: 5px 8px;
+            border: 1px solid #7f9db9;
+            background: white;
+            font-size: 12px;
+            height: 24px;
+        }
+        
+        .form-field input:focus,
+        .form-field select:focus {
+            outline: 2px solid #0066cc;
+            background: #ffffcc;
+        }
+        
+        .form-field input:disabled {
+            background: #e8e8e8;
+            color: #666;
+        }
+        
+        .lookup-btn {
+            padding: 3px 10px;
+            background: linear-gradient(to bottom, #ffffff, #e0e0e0);
+            border: 1px solid #999;
+            cursor: pointer;
+            font-size: 11px;
+            height: 24px;
+        }
+        
+        .search-section {
+            background: #f9f9f9;
+            border: 1px solid #999;
+            padding: 15px;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 11;
+        }
+        
+        .search-row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .search-input {
+            flex: 1;
+            padding: 6px 10px;
+            border: 1px solid #7f9db9;
+            font-size: 12px;
+        }
+        
+        .search-btn {
+            padding: 6px 20px;
+            background: linear-gradient(to bottom, #2196F3, #0b7dda);
+            color: white;
+            border: 1px solid #999;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            border-radius: 3px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            font-size: 12px;
+        }
+        
+        th {
+            background: linear-gradient(to bottom, #e8e8e8, #d0d0d0);
+            border: 1px solid #999;
+            padding: 8px;
+            text-align: left;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        td {
+            border: 1px solid #ccc;
+            padding: 6px 8px;
+        }
+        
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        
+        tr:hover {
+            background: #e6f2ff;
+            cursor: pointer;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 11px;
+            font-weight: bold;
+            text-align: center;
+        }
+        
+        .status-in-stock {
+            background: #4CAF50;
+            color: white;
+        }
+        
+        .status-restock {
+            background: #FF9800;
+            color: white;
+        }
+        
+        .status-out-of-stock {
+            background: #f44336;
+            color: white;
+        }
+        
+        .button-bar {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+            padding: 15px;
+            background: #e8e8e8;
+            border-top: 1px solid #999;
+            position: relative;
+            z-index: 11;
+        }
+        
+        .action-btn {
+            padding: 8px 20px;
+            font-size: 13px;
+            font-weight: bold;
+            border: 1px solid #999;
+            cursor: pointer;
+            border-radius: 3px;
+            min-width: 100px;
+        }
+        
+        .btn-save {
+            background: linear-gradient(to bottom, #4CAF50, #45a049);
+            color: white;
+        }
+        
+        .btn-delete {
+            background: linear-gradient(to bottom, #f44336, #da190b);
+            color: white;
+        }
+        
+        .btn-new {
+            background: linear-gradient(to bottom, #ffffff, #e0e0e0);
+            color: #333;
+        }
+        
+        .status-bar {
+            background: #d8d8d8;
+            border-top: 1px solid #999;
+            padding: 6px 15px;
+            font-size: 11px;
+            display: flex;
+            justify-content: space-between;
+            color: #333;
+        }
+        
+        .stock-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 5px;
+        }
+    </style>
+    <script>
+        function getStockStatus(stock) {
+            if (stock === 0) return 'Out of Stock';
+            if (stock <= 10) return 'Restock';
+            return 'In Stock';
+        }
+        
+        function getStatusClass(stock) {
+            if (stock === 0) return 'status-out-of-stock';
+            if (stock <= 10) return 'status-restock';
+            return 'status-in-stock';
+        }
+        
+        function updateStockDisplay() {
+            const stockInput = document.getElementById('stock');
+            const statusDisplay = document.getElementById('stockStatus');
+            const stock = parseInt(stockInput.value) || 0;
+            
+            const status = getStockStatus(stock);
+            const statusClass = getStatusClass(stock);
+            
+            statusDisplay.className = 'status-badge ' + statusClass;
+            statusDisplay.textContent = status;
+        }
+        
+        function calculateProfit() {
+            const purchasePrice = parseFloat(document.getElementById('purchasePrice').value) || 0;
+            const itemPrice = parseFloat(document.getElementById('itemPrice').value) || 0;
+            const profit = itemPrice - purchasePrice;
+            const margin = purchasePrice > 0 ? ((profit / purchasePrice) * 100).toFixed(2) : 0;
+            
+            document.getElementById('profitMargin').textContent = `₱${profit.toFixed(2)} (${margin}%)`;
+        }
+        
+        function clearForm() {
+            document.getElementById('itemId').value = '';
+            document.getElementById('brand').value = '';
+            document.getElementById('itemName').value = '';
+            document.getElementById('itemType').selectedIndex = 0;
+            document.getElementById('purchasePrice').value = '';
+            document.getElementById('itemPrice').value = '';
+            document.getElementById('stock').value = '';
+            document.getElementById('profitMargin').textContent = '₱0.00 (0%)';
+            updateStockDisplay();
+        }
+        
+        function searchInventory() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            alert('Searching for: ' + searchTerm + '\n\nIn actual implementation, this would filter the inventory table below.');
+        }
+    </script>
+</head>
+<body>
+    <div class="form-container">
+        <div class="toolbar">
+            <button class="toolbar-btn">New</button>
+            <button class="toolbar-btn">Save</button>
+            <button class="toolbar-btn">Delete</button>
+            <button class="toolbar-btn">Query</button>
+            <button class="toolbar-btn">Print</button>
+            <button class="toolbar-btn">Report</button>
+            <button class="toolbar-btn">Exit</button>
+        </div>
+        
+        <div class="form-title">
+            <div class="logo-container">
+                <img src="https://r2.fivemanage.com/image/TAUKaDsVkPwH.jpg" alt="MotoBooster Logo">
+            </div>
+            Inventory Management
+        </div>
+        
+        <div class="form-body">
+            <!-- Watermark Logo -->
+            <div class="watermark">
+                <img src="https://r2.fivemanage.com/image/TAUKaDsVkPwH.jpg" alt="MotoBooster Watermark">
+            </div>
+            
+            <!-- Search Section -->
+            <div class="search-section">
+                <div class="search-row">
+                    <label style="font-weight: bold; font-size: 12px;">Search:</label>
+                    <input type="text" id="searchInput" class="search-input" placeholder="Search by Item ID, Brand, or Name...">
+                    <button class="search-btn" onclick="searchInventory()">Search</button>
+                    <button class="toolbar-btn" onclick="document.getElementById('searchInput').value=''">Clear</button>
+                </div>
+            </div>
+            
+            <!-- Item Details Section -->
+            <div class="section">
+                <div class="section-header">Item Details</div>
+                
+                <div class="form-row">
+                    <div class="form-field">
+                        <label>Item ID:</label>
+                        <input type="text" id="itemId" placeholder="Auto-generated" disabled>
+                    </div>
+                    <div class="form-field">
+                        <label>Brand:</label>
+                        <input type="text" id="brand" placeholder="e.g., Motul, NGK, Michelin">
+                    </div>
+                    <div class="form-field">
+                        <label>Item Name:</label>
+                        <input type="text" id="itemName" placeholder="Enter item name">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-field">
+                        <label>Item Type:</label>
+                        <select id="itemType">
+                            <option value="">Select Type</option>
+                            <option value="tire">Tire</option>
+                            <option value="oil">Oil</option>
+                            <option value="throttle_kit">Throttle Kit</option>
+                            <option value="battery">Battery</option>
+                            <option value="gear_oil">Gear Oil</option>
+                            <option value="fluid">Fluid</option>
+                            <option value="coolant">Coolant</option>
+                            <option value="spark_plug">Spark Plug</option>
+                            <option value="radiator_hose">Radiator Hose</option>
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label>Purchase Price:</label>
+                        <input type="number" id="purchasePrice" placeholder="0.00" step="0.01" onchange="calculateProfit()">
+                    </div>
+                    <div class="form-field">
+                        <label>Selling Price:</label>
+                        <input type="number" id="itemPrice" placeholder="0.00" step="0.01" onchange="calculateProfit()">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-field">
+                        <label>Stock Quantity:</label>
+                        <input type="number" id="stock" placeholder="0" onchange="updateStockDisplay()">
+                    </div>
+                    <div class="form-field">
+                        <label>Stock Status:</label>
+                        <span id="stockStatus" class="status-badge status-out-of-stock">Out of Stock</span>
+                    </div>
+                    <div class="form-field">
+                        <label>Profit Margin:</label>
+                        <span id="profitMargin" style="font-weight: bold; color: #4CAF50;">₱0.00 (0%)</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Inventory List Section -->
+            <div class="section">
+                <div class="section-header">Current Inventory</div>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 100px;">Item ID</th>
+                            <th style="width: 120px;">Brand</th>
+                            <th>Item Name</th>
+                            <th style="width: 120px;">Type</th>
+                            <th style="width: 100px;">Purchase Price</th>
+                            <th style="width: 100px;">Selling Price</th>
+                            <th style="width: 80px;">Stock</th>
+                            <th style="width: 120px;">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>ITM-001</td>
+                            <td>Motul</td>
+                            <td>Engine Oil 10W-40 Fully Synthetic</td>
+                            <td>Oil</td>
+                            <td style="text-align: right;">₱450.00</td>
+                            <td style="text-align: right;">₱650.00</td>
+                            <td style="text-align: center; font-weight: bold;">25</td>
+                            <td><span class="status-badge status-in-stock">In Stock</span></td>
+                        </tr>
+                        <tr>
+                            <td>ITM-002</td>
+                            <td>NGK</td>
+                            <td>Iridium Spark Plug - CR9EIA-9</td>
+                            <td>Spark Plug</td>
+                            <td style="text-align: right;">₱350.00</td>
+                            <td style="text-align: right;">₱500.00</td>
+                            <td style="text-align: center; font-weight: bold;">8</td>
+                            <td><span class="status-badge status-restock">Restock</span></td>
+                        </tr>
+                        <tr>
+                            <td>ITM-003</td>
+                            <td>Michelin</td>
+                            <td>Pilot Street 2 Front Tire 100/80-17</td>
+                            <td>Tire</td>
+                            <td style="text-align: right;">₱2,100.00</td>
+                            <td style="text-align: right;">₱2,850.00</td>
+                            <td style="text-align: center; font-weight: bold;">0</td>
+                            <td><span class="status-badge status-out-of-stock">Out of Stock</span></td>
+                        </tr>
+                        <tr>
+                            <td>ITM-004</td>
+                            <td>Motul</td>
+                            <td>Gear Oil 10W-40 Scooter</td>
+                            <td>Gear Oil</td>
+                            <td style="text-align: right;">₱280.00</td>
+                            <td style="text-align: right;">₱420.00</td>
+                            <td style="text-align: center; font-weight: bold;">15</td>
+                            <td><span class="status-badge status-in-stock">In Stock</span></td>
+                        </tr>
+                        <tr>
+                            <td>ITM-005</td>
+                            <td>Yuasa</td>
+                            <td>YTX9-BS Maintenance Free Battery</td>
+                            <td>Battery</td>
+                            <td style="text-align: right;">₱1,800.00</td>
+                            <td style="text-align: right;">₱2,500.00</td>
+                            <td style="text-align: center; font-weight: bold;">5</td>
+                            <td><span class="status-badge status-restock">Restock</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Action Buttons -->
+            <div class="button-bar">
+                <button class="action-btn btn-new" onclick="clearForm()">New Item</button>
+                <button class="action-btn btn-save">Save</button>
+                <button class="action-btn btn-delete">Delete</button>
+            </div>
+        </div>
+        
+        <div class="status-bar">
+            <span>Total Items: 5 | In Stock: 2 | Restock: 2 | Out of Stock: 1</span>
+            <span>User: admin</span>
+        </div>
+    </div>
+</body>
+</html>

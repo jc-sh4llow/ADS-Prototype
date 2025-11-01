@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services Offered</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #e8e8e8;
+            padding: 20px;
+        }
+        
+        .form-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: #f0f0f0;
+            border: 2px solid #8b8b8b;
+            box-shadow: 3px 3px 8px rgba(0,0,0,0.3);
+        }
+        
+        .toolbar {
+            background: linear-gradient(to bottom, #f5f5f5, #d8d8d8);
+            border-bottom: 1px solid #999;
+            padding: 8px;
+            display: flex;
+            gap: 5px;
+        }
+        
+        .toolbar-btn {
+            padding: 6px 12px;
+            background: linear-gradient(to bottom, #ffffff, #e0e0e0);
+            border: 1px solid #999;
+            cursor: pointer;
+            font-size: 12px;
+            border-radius: 3px;
+        }
+        
+        .toolbar-btn:hover {
+            background: linear-gradient(to bottom, #f0f0f0, #d0d0d0);
+        }
+        
+        .form-title {
+            background: linear-gradient(to right, #0066cc, #004999);
+            color: white;
+            padding: 10px 15px;
+            font-size: 16px;
+            font-weight: bold;
+            border-bottom: 2px solid #003366;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-container {
+            height: 40px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-container img {
+            height: 100%;
+            width: auto;
+        }
+        
+        .form-body {
+            padding: 20px;
+            background: #f0f0f0;
+            position: relative;
+        }
+        
+        .watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0.08;
+            pointer-events: none;
+            z-index: 10;
+        }
+        
+        .watermark img {
+            width: 900px;
+            height: auto;
+            max-width: 90%;
+        }
+        
+        .section {
+            background: white;
+            border: 1px solid #999;
+            margin-bottom: 15px;
+            padding: 15px;
+            position: relative;
+            z-index: 11;
+        }
+        
+        .section-header {
+            background: linear-gradient(to bottom, #e8e8e8, #d0d0d0);
+            border: 1px solid #999;
+            padding: 8px 12px;
+            margin: -15px -15px 15px -15px;
+            font-weight: bold;
+            color: #333;
+            font-size: 13px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px 30px;
+            margin-bottom: 12px;
+        }
+        
+        .form-field {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .form-field label {
+            min-width: 120px;
+            font-size: 12px;
+            font-weight: 500;
+            color: #333;
+        }
+        
+        .form-field input,
+        .form-field select,
+        .form-field textarea {
+            flex: 1;
+            padding: 5px 8px;
+            border: 1px solid #7f9db9;
+            background: white;
+            font-size: 12px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .form-field input,
+        .form-field select {
+            height: 24px;
+        }
+        
+        .form-field textarea {
+            min-height: 60px;
+            resize: vertical;
+            padding: 8px;
+        }
+        
+        .form-field input:focus,
+        .form-field select:focus,
+        .form-field textarea:focus {
+            outline: 2px solid #0066cc;
+            background: #ffffcc;
+        }
+        
+        .form-field input:disabled {
+            background: #e8e8e8;
+            color: #666;
+        }
+        
+        .search-section {
+            background: #f9f9f9;
+            border: 1px solid #999;
+            padding: 15px;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 11;
+        }
+        
+        .search-row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .search-input {
+            flex: 1;
+            padding: 6px 10px;
+            border: 1px solid #7f9db9;
+            font-size: 12px;
+        }
+        
+        .search-btn {
+            padding: 6px 20px;
+            background: linear-gradient(to bottom, #2196F3, #0b7dda);
+            color: white;
+            border: 1px solid #999;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            border-radius: 3px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            font-size: 12px;
+        }
+        
+        th {
+            background: linear-gradient(to bottom, #e8e8e8, #d0d0d0);
+            border: 1px solid #999;
+            padding: 8px;
+            text-align: left;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        td {
+            border: 1px solid #ccc;
+            padding: 6px 8px;
+        }
+        
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        
+        tr:hover {
+            background: #e6f2ff;
+            cursor: pointer;
+        }
+        
+        .vehicle-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 11px;
+            font-weight: bold;
+            background: #0066cc;
+            color: white;
+            margin-right: 3px;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .checkbox-item input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+        
+        .checkbox-item label {
+            font-size: 12px;
+            cursor: pointer;
+            min-width: auto !important;
+        }
+        
+        .button-bar {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+            padding: 15px;
+            background: #e8e8e8;
+            border-top: 1px solid #999;
+            position: relative;
+            z-index: 11;
+        }
+        
+        .action-btn {
+            padding: 8px 20px;
+            font-size: 13px;
+            font-weight: bold;
+            border: 1px solid #999;
+            cursor: pointer;
+            border-radius: 3px;
+            min-width: 100px;
+        }
+        
+        .btn-save {
+            background: linear-gradient(to bottom, #4CAF50, #45a049);
+            color: white;
+        }
+        
+        .btn-delete {
+            background: linear-gradient(to bottom, #f44336, #da190b);
+            color: white;
+        }
+        
+        .btn-new {
+            background: linear-gradient(to bottom, #ffffff, #e0e0e0);
+            color: #333;
+        }
+        
+        .status-bar {
+            background: #d8d8d8;
+            border-top: 1px solid #999;
+            padding: 6px 15px;
+            font-size: 11px;
+            display: flex;
+            justify-content: space-between;
+            color: #333;
+        }
+    </style>
+    <script>
+        function clearForm() {
+            document.getElementById('serviceId').value = '';
+            document.getElementById('serviceName').value = '';
+            document.getElementById('servicePrice').value = '';
+            document.getElementById('serviceDescription').value = '';
+            
+            // Clear all checkboxes
+            const checkboxes = document.querySelectorAll('.checkbox-item input[type="checkbox"]');
+            checkboxes.forEach(cb => cb.checked = false);
+        }
+        
+        function searchServices() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            alert('Searching for: ' + searchTerm + '\n\nIn actual implementation, this would filter the services table below.');
+        }
+        
+        function getSelectedVehicles() {
+            const checkboxes = document.querySelectorAll('.checkbox-item input[type="checkbox"]:checked');
+            const vehicles = [];
+            checkboxes.forEach(cb => vehicles.push(cb.value));
+            return vehicles.join(', ');
+        }
+    </script>
+</head>
+<body>
+    <div class="form-container">
+        <div class="toolbar">
+            <button class="toolbar-btn">New</button>
+            <button class="toolbar-btn">Save</button>
+            <button class="toolbar-btn">Delete</button>
+            <button class="toolbar-btn">Query</button>
+            <button class="toolbar-btn">Print</button>
+            <button class="toolbar-btn">Report</button>
+            <button class="toolbar-btn">Exit</button>
+        </div>
+        
+        <div class="form-title">
+            <div class="logo-container">
+                <img src="https://r2.fivemanage.com/image/TAUKaDsVkPwH.jpg" alt="MotoBooster Logo">
+            </div>
+            Services Offered
+        </div>
+        
+        <div class="form-body">
+            <!-- Watermark Logo -->
+            <div class="watermark">
+                <img src="https://r2.fivemanage.com/image/TAUKaDsVkPwH.jpg" alt="MotoBooster Watermark">
+            </div>
+            
+            <!-- Search Section -->
+            <div class="search-section">
+                <div class="search-row">
+                    <label style="font-weight: bold; font-size: 12px;">Search:</label>
+                    <input type="text" id="searchInput" class="search-input" placeholder="Search by Service ID or Name...">
+                    <button class="search-btn" onclick="searchServices()">Search</button>
+                    <button class="toolbar-btn" onclick="document.getElementById('searchInput').value=''">Clear</button>
+                </div>
+            </div>
+            
+            <!-- Service Details Section -->
+            <div class="section">
+                <div class="section-header">Service Details</div>
+                
+                <div class="form-row">
+                    <div class="form-field">
+                        <label>Service ID:</label>
+                        <input type="text" id="serviceId" placeholder="Auto-generated" disabled>
+                    </div>
+                    <div class="form-field">
+                        <label>Service Price:</label>
+                        <input type="number" id="servicePrice" placeholder="0.00" step="0.01">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-field" style="grid-column: span 2;">
+                        <label>Service Name:</label>
+                        <input type="text" id="serviceName" placeholder="e.g., Oil Change, Brake Service, Tune-Up">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-field" style="grid-column: span 2;">
+                        <label style="align-self: flex-start; padding-top: 8px;">Description:</label>
+                        <textarea id="serviceDescription" placeholder="Enter service description and details..."></textarea>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-field" style="grid-column: span 2; flex-direction: column; align-items: flex-start;">
+                        <label style="margin-bottom: 10px;">Vehicle Type(s):</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="scooter" value="Scooter">
+                                <label for="scooter">Scooter</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="underbone" value="Underbone">
+                                <label for="underbone">Underbone</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="sportbike" value="Sport Bike">
+                                <label for="sportbike">Sport Bike</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="cruiser" value="Cruiser">
+                                <label for="cruiser">Cruiser</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="touring" value="Touring">
+                                <label for="touring">Touring</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="offroad" value="Off-Road">
+                                <label for="offroad">Off-Road</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="bigbike" value="Big Bike">
+                                <label for="bigbike">Big Bike</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="all" value="All Types">
+                                <label for="all">All Types</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Services List Section -->
+            <div class="section">
+                <div class="section-header">Available Services</div>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 100px;">Service ID</th>
+                            <th>Service Name</th>
+                            <th style="width: 300px;">Vehicle Type(s)</th>
+                            <th style="width: 120px;">Price</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>SVC-001</td>
+                            <td>Basic Oil Change</td>
+                            <td>
+                                <span class="vehicle-badge">Scooter</span>
+                                <span class="vehicle-badge">Underbone</span>
+                            </td>
+                            <td style="text-align: right; font-weight: bold;">₱300.00</td>
+                        </tr>
+                        <tr>
+                            <td>SVC-002</td>
+                            <td>Complete Brake Service</td>
+                            <td>
+                                <span class="vehicle-badge">All Types</span>
+                            </td>
+                            <td style="text-align: right; font-weight: bold;">₱800.00</td>
+                        </tr>
+                        <tr>
+                            <td>SVC-003</td>
+                            <td>Engine Tune-Up</td>
+                            <td>
+                                <span class="vehicle-badge">Sport Bike</span>
+                                <span class="vehicle-badge">Big Bike</span>
+                            </td>
+                            <td style="text-align: right; font-weight: bold;">₱1,500.00</td>
+                        </tr>
+                        <tr>
+                            <td>SVC-004</td>
+                            <td>Tire Change & Balance</td>
+                            <td>
+                                <span class="vehicle-badge">All Types</span>
+                            </td>
+                            <td style="text-align: right; font-weight: bold;">₱250.00</td>
+                        </tr>
+                        <tr>
+                            <td>SVC-005</td>
+                            <td>Battery Replacement Service</td>
+                            <td>
+                                <span class="vehicle-badge">Scooter</span>
+                                <span class="vehicle-badge">Underbone</span>
+                                <span class="vehicle-badge">Sport Bike</span>
+                            </td>
+                            <td style="text-align: right; font-weight: bold;">₱200.00</td>
+                        </tr>
+                        <tr>
+                            <td>SVC-006</td>
+                            <td>Chain Cleaning & Lubrication</td>
+                            <td>
+                                <span class="vehicle-badge">Underbone</span>
+                                <span class="vehicle-badge">Sport Bike</span>
+                                <span class="vehicle-badge">Off-Road</span>
+                            </td>
+                            <td style="text-align: right; font-weight: bold;">₱150.00</td>
+                        </tr>
+                        <tr>
+                            <td>SVC-007</td>
+                            <td>Coolant System Flush</td>
+                            <td>
+                                <span class="vehicle-badge">Sport Bike</span>
+                                <span class="vehicle-badge">Big Bike</span>
+                                <span class="vehicle-badge">Touring</span>
+                            </td>
+                            <td style="text-align: right; font-weight: bold;">₱600.00</td>
+                        </tr>
+                        <tr>
+                            <td>SVC-008</td>
+                            <td>Carburetor Cleaning</td>
+                            <td>
+                                <span class="vehicle-badge">Scooter</span>
+                                <span class="vehicle-badge">Underbone</span>
+                            </td>
+                            <td style="text-align: right; font-weight: bold;">₱500.00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Action Buttons -->
+            <div class="button-bar">
+                <button class="action-btn btn-new" onclick="clearForm()">New Service</button>
+                <button class="action-btn btn-save">Save</button>
+                <button class="action-btn btn-delete">Delete</button>
+            </div>
+        </div>
+        
+        <div class="status-bar">
+            <span>Total Services: 8 | Active Services: 8</span>
+            <span>User: admin</span>
+        </div>
+    </div>
+</body>
+</html>

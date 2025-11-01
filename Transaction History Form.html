@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaction History</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #e8e8e8;
+            padding: 20px;
+        }
+        
+        .form-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: #f0f0f0;
+            border: 2px solid #8b8b8b;
+            box-shadow: 3px 3px 8px rgba(0,0,0,0.3);
+        }
+        
+        .toolbar {
+            background: linear-gradient(to bottom, #f5f5f5, #d8d8d8);
+            border-bottom: 1px solid #999;
+            padding: 8px;
+            display: flex;
+            gap: 5px;
+        }
+        
+        .toolbar-btn {
+            padding: 6px 12px;
+            background: linear-gradient(to bottom, #ffffff, #e0e0e0);
+            border: 1px solid #999;
+            cursor: pointer;
+            font-size: 12px;
+            border-radius: 3px;
+        }
+        
+        .toolbar-btn:hover {
+            background: linear-gradient(to bottom, #f0f0f0, #d0d0d0);
+        }
+        
+        .form-title {
+            background: linear-gradient(to right, #0066cc, #004999);
+            color: white;
+            padding: 10px 15px;
+            font-size: 16px;
+            font-weight: bold;
+            border-bottom: 2px solid #003366;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-container {
+            height: 40px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-container img {
+            height: 100%;
+            width: auto;
+        }
+        
+        .form-body {
+            padding: 20px;
+            background: #f0f0f0;
+            position: relative;
+        }
+        
+        .watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0.08;
+            pointer-events: none;
+            z-index: 10;
+        }
+        
+        .watermark img {
+            width: 900px;
+            height: auto;
+            max-width: 90%;
+        }
+        
+        .section {
+            background: white;
+            border: 1px solid #999;
+            margin-bottom: 15px;
+            padding: 15px;
+            position: relative;
+            z-index: 11;
+        }
+        
+        .section-header {
+            background: linear-gradient(to bottom, #e8e8e8, #d0d0d0);
+            border: 1px solid #999;
+            padding: 8px 12px;
+            margin: -15px -15px 15px -15px;
+            font-weight: bold;
+            color: #333;
+            font-size: 13px;
+        }
+        
+        .filter-section {
+            background: #f9f9f9;
+            border: 1px solid #999;
+            padding: 15px;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 11;
+        }
+        
+        .filter-row {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            align-items: end;
+        }
+        
+        .filter-field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .filter-field label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .filter-field input,
+        .filter-field select {
+            padding: 6px 8px;
+            border: 1px solid #7f9db9;
+            background: white;
+            font-size: 12px;
+            height: 28px;
+        }
+        
+        .filter-btn {
+            padding: 6px 20px;
+            background: linear-gradient(to bottom, #2196F3, #0b7dda);
+            color: white;
+            border: 1px solid #999;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            border-radius: 3px;
+            height: 28px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            font-size: 12px;
+        }
+        
+        th {
+            background: linear-gradient(to bottom, #e8e8e8, #d0d0d0);
+            border: 1px solid #999;
+            padding: 8px;
+            text-align: left;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        td {
+            border: 1px solid #ccc;
+            padding: 6px 8px;
+        }
+        
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        
+        tr:hover {
+            background: #e6f2ff;
+            cursor: pointer;
+        }
+        
+        .summary-section {
+            background: #f5f5f5;
+            border: 1px solid #999;
+            padding: 15px;
+            margin-top: 15px;
+            position: relative;
+            z-index: 11;
+        }
+        
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+        }
+        
+        .summary-card {
+            background: white;
+            border: 2px solid #0066cc;
+            border-radius: 5px;
+            padding: 15px;
+            text-align: center;
+        }
+        
+        .summary-card h4 {
+            font-size: 11px;
+            color: #666;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .summary-card .value {
+            font-size: 20px;
+            font-weight: bold;
+            color: #0066cc;
+        }
+        
+        .summary-card.total {
+            border-color: #4CAF50;
+        }
+        
+        .summary-card.total .value {
+            color: #4CAF50;
+        }
+        
+        .type-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 10px;
+            font-weight: bold;
+            text-align: center;
+        }
+        
+        .type-parts {
+            background: #2196F3;
+            color: white;
+        }
+        
+        .type-service {
+            background: #FF9800;
+            color: white;
+        }
+        
+        .type-both {
+            background: #9C27B0;
+            color: white;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 10px;
+            font-weight: bold;
+        }
+        
+        .status-completed {
+            background: #4CAF50;
+            color: white;
+        }
+        
+        .status-pending {
+            background: #FF9800;
+            color: white;
+        }
+        
+        .status-cancelled {
+            background: #f44336;
+            color: white;
+        }
+        
+        .button-bar {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 20px;
+            padding: 15px;
+            background: #e8e8e8;
+            border-top: 1px solid #999;
+            position: relative;
+            z-index: 11;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .action-btn {
+            padding: 8px 20px;
+            font-size: 13px;
+            font-weight: bold;
+            border: 1px solid #999;
+            cursor: pointer;
+            border-radius: 3px;
+            min-width: 100px;
+        }
+        
+        .btn-view {
+            background: linear-gradient(to bottom, #2196F3, #0b7dda);
+            color: white;
+        }
+        
+        .btn-export {
+            background: linear-gradient(to bottom, #4CAF50, #45a049);
+            color: white;
+        }
+        
+        .btn-print {
+            background: linear-gradient(to bottom, #2196F3, #0b7dda);
+            color: white;
+        }
+        
+        .btn-refresh {
+            background: linear-gradient(to bottom, #FF9800, #f57c00);
+            color: white;
+        }
+        
+        .status-bar {
+            background: #d8d8d8;
+            border-top: 1px solid #999;
+            padding: 6px 15px;
+            font-size: 11px;
+            display: flex;
+            justify-content: space-between;
+            color: #333;
+        }
+        
+        .date-badge {
+            display: inline-block;
+            padding: 2px 6px;
+            background: #e3f2fd;
+            border: 1px solid #2196F3;
+            border-radius: 3px;
+            font-size: 11px;
+            color: #0066cc;
+        }
+        
+        .item-count {
+            display: inline-block;
+            background: #f5f5f5;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 11px;
+            color: #666;
+        }
+    </style>
+    <script>
+        function applyFilter() {
+            alert('Filter applied!\n\nIn actual implementation, this would filter transactions based on date range, type, and status.');
+        }
+        
+        function clearFilter() {
+            document.getElementById('startDate').value = '';
+            document.getElementById('endDate').value = '';
+            document.getElementById('typeFilter').selectedIndex = 0;
+            document.getElementById('statusFilter').selectedIndex = 0;
+        }
+        
+        function viewTransactionDetails(transactionId) {
+            alert('Opening transaction details for: ' + transactionId + '\n\nIn actual implementation, this would open the full transaction form showing all items and services.');
+        }
+        
+        function exportData() {
+            alert('Exporting transaction history...\n\nIn actual implementation, this would export to Excel/CSV format.');
+        }
+        
+        function printReport() {
+            alert('Printing transaction history report...\n\nIn actual implementation, this would generate a printable report.');
+        }
+        
+        function refreshData() {
+            alert('Refreshing transaction data...\n\nIn actual implementation, this would reload the latest transactions.');
+        }
+    </script>
+</head>
+<body>
+    <div class="form-container">
+        <div class="toolbar">
+            <button class="toolbar-btn">Query</button>
+            <button class="toolbar-btn">Filter</button>
+            <button class="toolbar-btn">Print</button>
+            <button class="toolbar-btn">Export</button>
+            <button class="toolbar-btn">Refresh</button>
+            <button class="toolbar-btn">Exit</button>
+        </div>
+        
+        <div class="form-title">
+            <div class="logo-container">
+                <img src="https://r2.fivemanage.com/image/TAUKaDsVkPwH.jpg" alt="MotoBooster Logo">
+            </div>
+            Transaction History
+        </div>
+        
+        <div class="form-body">
+            <!-- Watermark Logo -->
+            <div class="watermark">
+                <img src="https://r2.fivemanage.com/image/TAUKaDsVkPwH.jpg" alt="MotoBooster Watermark">
+            </div>
+            
+            <!-- Filter Section -->
+            <div class="filter-section">
+                <div class="filter-row">
+                    <div class="filter-field">
+                        <label>Start Date:</label>
+                        <input type="date" id="startDate">
+                    </div>
+                    <div class="filter-field">
+                        <label>End Date:</label>
+                        <input type="date" id="endDate">
+                    </div>
+                    <div class="filter-field">
+                        <label>Transaction Type:</label>
+                        <select id="typeFilter">
+                            <option value="">All Types</option>
+                            <option value="parts">Parts Only</option>
+                            <option value="service">Service Only</option>
+                            <option value="both">Parts + Service</option>
+                        </select>
+                    </div>
+                    <div class="filter-field">
+                        <label>Status:</label>
+                        <select id="statusFilter">
+                            <option value="">All Status</option>
+                            <option value="completed">Completed</option>
+                            <option value="pending">Pending</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                    <div class="filter-field" style="display: flex; gap: 5px; flex-direction: row;">
+                        <button class="filter-btn" onclick="applyFilter()">Apply</button>
+                        <button class="toolbar-btn" onclick="clearFilter()">Clear</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Summary Cards -->
+            <div class="summary-section">
+                <div class="section-header">Transaction Summary</div>
+                <div class="summary-grid">
+                    <div class="summary-card">
+                        <h4>Total Transactions</h4>
+                        <div class="value">47</div>
+                    </div>
+                    <div class="summary-card">
+                        <h4>Parts Only</h4>
+                        <div class="value">28</div>
+                    </div>
+                    <div class="summary-card">
+                        <h4>Service Only</h4>
+                        <div class="value">12</div>
+                    </div>
+                    <div class="summary-card">
+                        <h4>Parts + Service</h4>
+                        <div class="value">7</div>
+                    </div>
+                    <div class="summary-card total">
+                        <h4>Total Revenue</h4>
+                        <div class="value">₱109,980</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Transaction History Table -->
+            <div class="section">
+                <div class="section-header">Transaction Records</div>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 120px;">Transaction ID</th>
+                            <th style="width: 110px;">Date</th>
+                            <th style="width: 150px;">Customer</th>
+                            <th style="width: 130px;">Type</th>
+                            <th style="width: 80px;">Items</th>
+                            <th style="width: 120px;">Grand Total</th>
+                            <th style="width: 100px;">Payment</th>
+                            <th style="width: 100px;">Status</th>
+                            <th style="width: 80px;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr onclick="viewTransactionDetails('TRX-2024-001')">
+                            <td><strong>TRX-2024-001</strong></td>
+                            <td><span class="date-badge">Oct 30, 2024</span></td>
+                            <td>Juan Dela Cruz</td>
+                            <td><span class="type-badge type-both">Parts + Service</span></td>
+                            <td><span class="item-count">4 items</span></td>
+                            <td style="text-align: right; font-weight: bold; color: #4CAF50;">₱2,340.00</td>
+                            <td>Cash</td>
+                            <td><span class="status-badge status-completed">Completed</span></td>
+                            <td><button class="toolbar-btn" onclick="event.stopPropagation(); viewTransactionDetails('TRX-2024-001')">View</button></td>
+                        </tr>
+                        <tr onclick="viewTransactionDetails('TRX-2024-002')">
+                            <td><strong>TRX-2024-002</strong></td>
+                            <td><span class="date-badge">Oct 30, 2024</span></td>
+                            <td>Maria Santos</td>
+                            <td><span class="type-badge type-parts">Parts Only</span></td>
+                            <td><span class="item-count">3 items</span></td>
+                            <td style="text-align: right; font-weight: bold; color: #4CAF50;">₱1,950.00</td>
+                            <td>Credit Card</td>
+                            <td><span class="status-badge status-completed">Completed</span></td>
+                            <td><button class="toolbar-btn" onclick="event.stopPropagation(); viewTransactionDetails('TRX-2024-002')">View</button></td>
+                        </tr>
+                        <tr onclick="viewTransactionDetails('TRX-2024-003')">
+                            <td><strong>TRX-2024-003</strong></td>
+                            <td><span class="date-badge">Oct 30, 2024</span></td>
+                            <td>Pedro Reyes</td>
+                            <td><span class="type-badge type-service">Service Only</span></td>
+                            <td><span class="item-count">2 items</span></td>
+                            <td style="text-align: right; font-weight: bold; color: #4CAF50;">₱800.00</td>
+                            <td>Cash</td>
+                            <td><span class="status-badge status-completed">Completed</span></td>
+                            <td><button class="toolbar-btn" onclick="event.stopPropagation(); viewTransactionDetails('TRX-2024-003')">View</button></td>
+                        </tr>
+                        <tr onclick="viewTransactionDetails('TRX-2024-004')">
+                            <td><strong>TRX-2024-004</strong></td>
+                            <td><span class="date-badge">Oct 29, 2024</span></td>
+                            <td>Anna Garcia</td>
+                            <td><span class="type-badge type-both">Parts + Service</span></td>
+                            <td><span class="item-count">5 items</span></td>
+                            <td style="text-align: right; font-weight: bold; color: #4CAF50;">₱3,650.00</td>
+                            <td>Bank Transfer</td>
+                            <td><span class="status-badge status-completed">Completed</span></td>
+                            <td><button class="toolbar-btn" onclick="event.stopPropagation(); viewTransactionDetails('TRX-2024-004')">View</button></td>
+                        </tr>
+                        <tr onclick="viewTransactionDetails('TRX-2024-005')">
+                            <td><strong>TRX-2024-005</strong></td>
+                            <td><span class="date-badge">Oct 29, 2024</span></td>
+                            <td>Carlos Mendoza</td>
+                            <td><span class="type-badge type-parts">Parts Only</span></td>
+                            <td><span class="item-count">1 item</span></td>
+                            <td style="text-align: right; font-weight: bold; color: #4CAF50;">₱2,500.00</td>
+                            <td>Cash</td>
+                            <td><span class="status-badge status-completed">Completed</span></td>
+                            <td><button class="toolbar-btn" onclick="event.stopPropagation(); viewTransactionDetails('TRX-2024-005')">View</button></td>
+                        </tr>
+                        <tr onclick="viewTransactionDetails('TRX-2024-006')">
+                            <td><strong>TRX-2024-006</strong></td>
+                            <td><span class="date-badge">Oct 29, 2024</span></td>
+                            <td>Lisa Aquino</td>
+                            <td><span class="type-badge type-parts">Parts Only</span></td>
+                            <td><span class="item-count">6 items</span></td>
+                            <td style="text-align: right; font-weight: bold; color: #4CAF50;">₱4,850.00</td>
+                            <td>Cash</td>
+                            <td><span class="status-badge status-pending">Pending</span></td>
+                            <td><button class="toolbar-btn" onclick="event.stopPropagation(); viewTransactionDetails('TRX-2024-006')">View</button></td>
+                        </tr>
+                        <tr onclick="viewTransactionDetails('TRX-2024-007')">
+                            <td><strong>TRX-2024-007</strong></td>
+                            <td><span class="date-badge">Oct 28, 2024</span></td>
+                            <td>Roberto Cruz</td>
+                            <td><span class="type-badge type-service">Service Only</span></td>
+                            <td><span class="item-count">1 item</span></td>
+                            <td style="text-align: right; font-weight: bold; color: #4CAF50;">₱1,500.00</td>
+                            <td>Cash</td>
+                            <td><span class="status-badge status-completed">Completed</span></td>
+                            <td><button class="toolbar-btn" onclick="event.stopPropagation(); viewTransactionDetails('TRX-2024-007')">View</button></td>
+                        </tr>
+                        <tr onclick="viewTransactionDetails('TRX-2024-008')">
+                            <td><strong>TRX-2024-008</strong></td>
+                            <td><span class="date-badge">Oct 28, 2024</span></td>
+                            <td>Sofia Rodriguez</td>
+                            <td><span class="type-badge type-parts">Parts Only</span></td>
+                            <td><span class="item-count">8 items</span></td>
+                            <td style="text-align: right; font-weight: bold; color: #4CAF50;">₱5,200.00</td>
+                            <td>Credit Card</td>
+                            <td><span class="status-badge status-completed">Completed</span></td>
+                            <td><button class="toolbar-btn" onclick="event.stopPropagation(); viewTransactionDetails('TRX-2024-008')">View</button></td>
+                        </tr>
+                        <tr onclick="viewTransactionDetails('TRX-2024-009')">
+                            <td><strong>TRX-2024-009</strong></td>
+                            <td><span class="date-badge">Oct 28, 2024</span></td>
+                            <td>Miguel Torres</td>
+                            <td><span class="type-badge type-both">Parts + Service</span></td>
+                            <td><span class="item-count">7 items</span></td>
+                            <td style="text-align: right; font-weight: bold; color: #4CAF50;">₱6,780.00</td>
+                            <td>Bank Transfer</td>
+                            <td><span class="status-badge status-completed">Completed</span></td>
+                            <td><button class="toolbar-btn" onclick="event.stopPropagation(); viewTransactionDetails('TRX-2024-009')">View</button></td>
+                        </tr>
+                        <tr onclick="viewTransactionDetails('TRX-2024-010')">
+                            <td><strong>TRX-2024-010</strong></td>
+                            <td><span class="date-badge">Oct 27, 2024</span></td>
+                            <td>Elena Navarro</td>
+                            <td><span class="type-badge type-parts">Parts Only</span></td>
+                            <td><span class="item-count">12 items</span></td>
+                            <td style="text-align: right; font-weight: bold; color: #4CAF50;">₱8,500.00</td>
+                            <td>Cash</td>
+                            <td><span class="status-badge status-cancelled">Cancelled</span></td>
+                            <td><button class="toolbar-btn" onclick="event.stopPropagation(); viewTransactionDetails('TRX-2024-010')">View</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Action Buttons -->
+            <div class="button-bar">
+                <div class="button-group">
+                    <button class="action-btn btn-refresh" onclick="refreshData()">Refresh</button>
+                </div>
+                <div class="button-group">
+                    <button class="action-btn btn-export" onclick="exportData()">Export to Excel</button>
+                    <button class="action-btn btn-print" onclick="printReport()">Print Report</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="status-bar">
+            <span>Displaying: 10 of 47 transactions | Date Range: Oct 27-30, 2024</span>
+            <span>Last Updated: Oct 30, 2024 3:45 PM</span>
+        </div>
+    </div>
+</body>
+</html>

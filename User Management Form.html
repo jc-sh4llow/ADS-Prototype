@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #e8e8e8;
+            padding: 20px;
+        }
+        
+        .form-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #f0f0f0;
+            border: 2px solid #8b8b8b;
+            box-shadow: 3px 3px 8px rgba(0,0,0,0.3);
+        }
+        
+        .toolbar {
+            background: linear-gradient(to bottom, #f5f5f5, #d8d8d8);
+            border-bottom: 1px solid #999;
+            padding: 8px;
+            display: flex;
+            gap: 5px;
+        }
+        
+        .toolbar-btn {
+            padding: 6px 12px;
+            background: linear-gradient(to bottom, #ffffff, #e0e0e0);
+            border: 1px solid #999;
+            cursor: pointer;
+            font-size: 12px;
+            border-radius: 3px;
+        }
+        
+        .toolbar-btn:hover {
+            background: linear-gradient(to bottom, #f0f0f0, #d0d0d0);
+        }
+        
+        .form-title {
+            background: linear-gradient(to right, #0066cc, #004999);
+            color: white;
+            padding: 10px 15px;
+            font-size: 16px;
+            font-weight: bold;
+            border-bottom: 2px solid #003366;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-container {
+            height: 40px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-container img {
+            height: 100%;
+            width: auto;
+        }
+        
+        .form-body {
+            padding: 20px;
+            background: #f0f0f0;
+            position: relative;
+        }
+        
+        .watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0.08;
+            pointer-events: none;
+            z-index: 10;
+        }
+        
+        .watermark img {
+            width: 900px;
+            height: auto;
+            max-width: 90%;
+        }
+        
+        .section {
+            background: white;
+            border: 1px solid #999;
+            margin-bottom: 15px;
+            padding: 15px;
+            position: relative;
+            z-index: 11;
+        }
+        
+        .section-header {
+            background: linear-gradient(to bottom, #e8e8e8, #d0d0d0);
+            border: 1px solid #999;
+            padding: 8px 12px;
+            margin: -15px -15px 15px -15px;
+            font-weight: bold;
+            color: #333;
+            font-size: 13px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px 30px;
+            margin-bottom: 12px;
+        }
+        
+        .form-field {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .form-field label {
+            min-width: 120px;
+            font-size: 12px;
+            font-weight: 500;
+            color: #333;
+        }
+        
+        .form-field input,
+        .form-field select {
+            flex: 1;
+            padding: 5px 8px;
+            border: 1px solid #7f9db9;
+            background: white;
+            font-size: 12px;
+            height: 24px;
+        }
+        
+        .form-field input:focus,
+        .form-field select:focus {
+            outline: 2px solid #0066cc;
+            background: #ffffcc;
+        }
+        
+        .form-field input:disabled {
+            background: #e8e8e8;
+            color: #666;
+        }
+        
+        .search-section {
+            background: #f9f9f9;
+            border: 1px solid #999;
+            padding: 15px;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 11;
+        }
+        
+        .search-row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .search-input {
+            flex: 1;
+            padding: 6px 10px;
+            border: 1px solid #7f9db9;
+            font-size: 12px;
+        }
+        
+        .search-btn {
+            padding: 6px 20px;
+            background: linear-gradient(to bottom, #2196F3, #0b7dda);
+            color: white;
+            border: 1px solid #999;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            border-radius: 3px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            font-size: 12px;
+        }
+        
+        th {
+            background: linear-gradient(to bottom, #e8e8e8, #d0d0d0);
+            border: 1px solid #999;
+            padding: 8px;
+            text-align: left;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        td {
+            border: 1px solid #ccc;
+            padding: 6px 8px;
+        }
+        
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        
+        tr:hover {
+            background: #e6f2ff;
+            cursor: pointer;
+        }
+        
+        .role-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 3px;
+            font-size: 11px;
+            font-weight: bold;
+            text-align: center;
+        }
+        
+        .role-admin {
+            background: #f44336;
+            color: white;
+        }
+        
+        .role-employee {
+            background: #2196F3;
+            color: white;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 3px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+        
+        .status-active {
+            background: #4CAF50;
+            color: white;
+        }
+        
+        .status-inactive {
+            background: #999;
+            color: white;
+        }
+        
+        .button-bar {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+            padding: 15px;
+            background: #e8e8e8;
+            border-top: 1px solid #999;
+            position: relative;
+            z-index: 11;
+        }
+        
+        .action-btn {
+            padding: 8px 20px;
+            font-size: 13px;
+            font-weight: bold;
+            border: 1px solid #999;
+            cursor: pointer;
+            border-radius: 3px;
+            min-width: 100px;
+        }
+        
+        .btn-save {
+            background: linear-gradient(to bottom, #4CAF50, #45a049);
+            color: white;
+        }
+        
+        .btn-delete {
+            background: linear-gradient(to bottom, #f44336, #da190b);
+            color: white;
+        }
+        
+        .btn-new {
+            background: linear-gradient(to bottom, #ffffff, #e0e0e0);
+            color: #333;
+        }
+        
+        .btn-reset {
+            background: linear-gradient(to bottom, #FF9800, #f57c00);
+            color: white;
+        }
+        
+        .status-bar {
+            background: #d8d8d8;
+            border-top: 1px solid #999;
+            padding: 6px 15px;
+            font-size: 11px;
+            display: flex;
+            justify-content: space-between;
+            color: #333;
+        }
+        
+        .password-toggle {
+            padding: 3px 10px;
+            background: linear-gradient(to bottom, #ffffff, #e0e0e0);
+            border: 1px solid #999;
+            cursor: pointer;
+            font-size: 11px;
+            height: 24px;
+        }
+        
+        .info-box {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 3px;
+            padding: 12px;
+            margin-top: 15px;
+            font-size: 11px;
+            color: #856404;
+        }
+        
+        .info-box strong {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 12px;
+        }
+        
+        .permissions-box {
+            background: #e3f2fd;
+            border: 1px solid #2196F3;
+            border-radius: 3px;
+            padding: 12px;
+            margin-top: 10px;
+            font-size: 11px;
+        }
+        
+        .permissions-box h4 {
+            color: #0066cc;
+            margin-bottom: 8px;
+            font-size: 12px;
+        }
+        
+        .permissions-box ul {
+            margin-left: 20px;
+            line-height: 1.8;
+        }
+    </style>
+    <script>
+        function clearForm() {
+            document.getElementById('userId').value = '';
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            document.getElementById('confirmPassword').value = '';
+            document.getElementById('fullName').value = '';
+            document.getElementById('email').value = '';
+            document.getElementById('contactNumber').value = '';
+            document.getElementById('role').selectedIndex = 0;
+            document.getElementById('status').selectedIndex = 0;
+            updatePermissionsDisplay();
+        }
+        
+        function togglePassword(fieldId) {
+            const field = document.getElementById(fieldId);
+            field.type = field.type === 'password' ? 'text' : 'password';
+        }
+        
+        function searchUsers() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            alert('Searching for: ' + searchTerm + '\n\nIn actual implementation, this would filter the users table below.');
+        }
+        
+        function updatePermissionsDisplay() {
+            const role = document.getElementById('role').value;
+            const adminPerms = document.getElementById('adminPermissions');
+            const employeePerms = document.getElementById('employeePermissions');
+            
+            if (role === 'admin') {
+                adminPerms.style.display = 'block';
+                employeePerms.style.display = 'none';
+            } else if (role === 'employee') {
+                adminPerms.style.display = 'none';
+                employeePerms.style.display = 'block';
+            } else {
+                adminPerms.style.display = 'none';
+                employeePerms.style.display = 'none';
+            }
+        }
+        
+        function validatePassword() {
+            const password = document.getElementById('password').value;
+            const confirm = document.getElementById('confirmPassword').value;
+            
+            if (password && confirm && password !== confirm) {
+                alert('Passwords do not match!');
+                return false;
+            }
+            return true;
+        }
+    </script>
+</head>
+<body>
+    <div class="form-container">
+        <div class="toolbar">
+            <button class="toolbar-btn">New</button>
+            <button class="toolbar-btn">Save</button>
+            <button class="toolbar-btn">Delete</button>
+            <button class="toolbar-btn">Query</button>
+            <button class="toolbar-btn">Print</button>
+            <button class="toolbar-btn">Exit</button>
+        </div>
+        
+        <div class="form-title">
+            <div class="logo-container">
+                <img src="https://r2.fivemanage.com/image/TAUKaDsVkPwH.jpg" alt="MotoBooster Logo">
+            </div>
+            User Management
+        </div>
+        
+        <div class="form-body">
+            <!-- Watermark Logo -->
+            <div class="watermark">
+                <img src="https://r2.fivemanage.com/image/TAUKaDsVkPwH.jpg" alt="MotoBooster Watermark">
+            </div>
+            
+            <!-- Search Section -->
+            <div class="search-section">
+                <div class="search-row">
+                    <label style="font-weight: bold; font-size: 12px;">Search:</label>
+                    <input type="text" id="searchInput" class="search-input" placeholder="Search by Username, Full Name, or Email...">
+                    <button class="search-btn" onclick="searchUsers()">Search</button>
+                    <button class="toolbar-btn" onclick="document.getElementById('searchInput').value=''">Clear</button>
+                </div>
+            </div>
+            
+            <!-- User Details Section -->
+            <div class="section">
+                <div class="section-header">User Account Details</div>
+                
+                <div class="form-row">
+                    <div class="form-field">
+                        <label>User ID:</label>
+                        <input type="text" id="userId" placeholder="Auto-generated" disabled>
+                    </div>
+                    <div class="form-field">
+                        <label>Full Name:</label>
+                        <input type="text" id="fullName" placeholder="Enter full name">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-field">
+                        <label>Username:</label>
+                        <input type="text" id="username" placeholder="Enter username">
+                    </div>
+                    <div class="form-field">
+                        <label>Email:</label>
+                        <input type="email" id="email" placeholder="user@example.com">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-field">
+                        <label>Password:</label>
+                        <input type="password" id="password" placeholder="Enter password">
+                        <button class="password-toggle" onclick="togglePassword('password')">Show</button>
+                    </div>
+                    <div class="form-field">
+                        <label>Confirm Password:</label>
+                        <input type="password" id="confirmPassword" placeholder="Confirm password" onblur="validatePassword()">
+                        <button class="password-toggle" onclick="togglePassword('confirmPassword')">Show</button>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-field">
+                        <label>Contact Number:</label>
+                        <input type="tel" id="contactNumber" placeholder="+63 XXX XXX XXXX">
+                    </div>
+                    <div class="form-field">
+                        <label>User Role:</label>
+                        <select id="role" onchange="updatePermissionsDisplay()">
+                            <option value="">Select Role</option>
+                            <option value="admin">Administrator</option>
+                            <option value="employee">Employee</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-field">
+                        <label>Account Status:</label>
+                        <select id="status">
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label>Date Created:</label>
+                        <input type="date" id="dateCreated" disabled>
+                    </div>
+                </div>
+                
+                <div class="info-box">
+                    <strong>⚠️ Password Requirements:</strong>
+                    Passwords must be at least 8 characters long and should include a mix of uppercase, lowercase, numbers, and special characters for security.
+                </div>
+                
+                <!-- Admin Permissions -->
+                <div class="permissions-box" id="adminPermissions" style="display: none;">
+                    <h4>🔐 Administrator Permissions</h4>
+                    <ul>
+                        <li>Full access to all system modules</li>
+                        <li>User management (create, edit, delete users)</li>
+                        <li>Inventory management and adjustments</li>
+                        <li>Sales transaction processing</li>
+                        <li>Service order management</li>
+                        <li>View and generate all reports</li>
+                        <li>System settings and configuration</li>
+                        <li>Database backup and restore</li>
+                    </ul>
+                </div>
+                
+                <!-- Employee Permissions -->
+                <div class="permissions-box" id="employeePermissions" style="display: none;">
+                    <h4>👤 Employee Permissions</h4>
+                    <ul>
+                        <li>Process sales transactions</li>
+                        <li>View inventory (read-only)</li>
+                        <li>Create and update service orders</li>
+                        <li>View basic reports</li>
+                        <li>Update own profile information</li>
+                        <li>Cannot access user management</li>
+                        <li>Cannot modify system settings</li>
+                        <li>Cannot delete transactions or records</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Users List Section -->
+            <div class="section">
+                <div class="section-header">System Users</div>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 80px;">User ID</th>
+                            <th style="width: 120px;">Username</th>
+                            <th>Full Name</th>
+                            <th style="width: 180px;">Email</th>
+                            <th style="width: 120px;">Role</th>
+                            <th style="width: 100px;">Status</th>
+                            <th style="width: 100px;">Last Login</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>USR-001</td>
+                            <td><strong>admin</strong></td>
+                            <td>System Administrator</td>
+                            <td>admin@motobooster.com</td>
+                            <td><span class="role-badge role-admin">Admin</span></td>
+                            <td><span class="status-badge status-active">Active</span></td>
+                            <td>2024-10-30</td>
+                        </tr>
+                        <tr>
+                            <td>USR-002</td>
+                            <td>juan_dela_cruz</td>
+                            <td>Juan Dela Cruz</td>
+                            <td>juan@motobooster.com</td>
+                            <td><span class="role-badge role-employee">Employee</span></td>
+                            <td><span class="status-badge status-active">Active</span></td>
+                            <td>2024-10-30</td>
+                        </tr>
+                        <tr>
+                            <td>USR-003</td>
+                            <td>maria_santos</td>
+                            <td>Maria Santos</td>
+                            <td>maria@motobooster.com</td>
+                            <td><span class="role-badge role-employee">Employee</span></td>
+                            <td><span class="status-badge status-active">Active</span></td>
+                            <td>2024-10-29</td>
+                        </tr>
+                        <tr>
+                            <td>USR-004</td>
+                            <td>pedro_reyes</td>
+                            <td>Pedro Reyes</td>
+                            <td>pedro@motobooster.com</td>
+                            <td><span class="role-badge role-employee">Employee</span></td>
+                            <td><span class="status-badge status-inactive">Inactive</span></td>
+                            <td>2024-10-15</td>
+                        </tr>
+                        <tr>
+                            <td>USR-005</td>
+                            <td>anna_garcia</td>
+                            <td>Anna Garcia</td>
+                            <td>anna@motobooster.com</td>
+                            <td><span class="role-badge role-employee">Employee</span></td>
+                            <td><span class="status-badge status-active">Active</span></td>
+                            <td>2024-10-30</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Action Buttons -->
+            <div class="button-bar">
+                <button class="action-btn btn-new" onclick="clearForm()">New User</button>
+                <button class="action-btn btn-save">Save</button>
+                <button class="action-btn btn-reset">Reset Password</button>
+                <button class="action-btn btn-delete">Delete</button>
+            </div>
+        </div>
+        
+        <div class="status-bar">
+            <span>Total Users: 5 | Active: 4 | Inactive: 1 | Admins: 1 | Employees: 4</span>
+            <span>Logged in as: admin</span>
+        </div>
+    </div>
+</body>
+</html>

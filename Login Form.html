@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MotoBooster - Login</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #e8e8e8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .login-container {
+            width: 100%;
+            max-width: 450px;
+            background: #f0f0f0;
+            border: 2px solid #8b8b8b;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .login-header {
+            background: linear-gradient(to right, #0066cc, #004999);
+            color: white;
+            padding: 60px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 2px solid #003366;
+            position: relative;
+        }
+        
+        .logo-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .logo-container img {
+            max-width: 80%;
+            height: auto;
+        }
+        
+        .login-body {
+            padding: 40px 30px;
+            background: #f0f0f0;
+            position: relative;
+        }
+        
+        .watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0.05;
+            pointer-events: none;
+            z-index: 10;
+        }
+        
+        .watermark img {
+            width: 400px;
+            height: auto;
+        }
+        
+        .login-title {
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 11;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 11;
+        }
+        
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid #7f9db9;
+            background: white;
+            font-size: 13px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #0066cc;
+            background: #ffffcc;
+        }
+        
+        .button-container {
+            margin-top: 30px;
+            display: flex;
+            gap: 10px;
+            position: relative;
+            z-index: 11;
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 12px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            border: 1px solid #999;
+            cursor: pointer;
+            border-radius: 3px;
+            transition: all 0.2s;
+        }
+        
+        .btn-login {
+            background: linear-gradient(to bottom, #4CAF50, #45a049);
+            color: white;
+        }
+        
+        .btn-login:hover {
+            background: linear-gradient(to bottom, #45a049, #3d8b40);
+        }
+        
+        .btn-cancel {
+            background: linear-gradient(to bottom, #f44336, #da190b);
+            color: white;
+        }
+        
+        .btn-cancel:hover {
+            background: linear-gradient(to bottom, #da190b, #c41a0b);
+        }
+        
+        .status-bar {
+            background: #d8d8d8;
+            border-top: 1px solid #999;
+            padding: 8px 15px;
+            font-size: 11px;
+            text-align: center;
+            color: #666;
+            position: relative;
+            z-index: 11;
+        }
+        
+        .role-info {
+            background: white;
+            border: 1px solid #999;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 3px;
+            position: relative;
+            z-index: 11;
+        }
+        
+        .role-info h4 {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .role-info p {
+            font-size: 11px;
+            color: #888;
+            line-height: 1.6;
+        }
+        
+        .password-toggle {
+            position: absolute;
+            right: 12px;
+            top: 38px;
+            cursor: pointer;
+            font-size: 11px;
+            color: #666;
+            user-select: none;
+            z-index: 12;
+        }
+        
+        .password-toggle:hover {
+            color: #0066cc;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-header">
+            <div class="logo-container">
+                <img src="https://r2.fivemanage.com/image/TAUKaDsVkPwH.jpg" alt="MotoBooster Logo">
+            </div>
+        </div>
+        
+        <div class="login-body">
+            <!-- Watermark Logo -->
+            <div class="watermark">
+                <img src="https://r2.fivemanage.com/image/TAUKaDsVkPwH.jpg" alt="MotoBooster Watermark">
+            </div>
+            
+            <div class="login-title">Sales and Inventory System</div>
+            
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" placeholder="Enter username" required autofocus>
+                </div>
+                
+                <div class="form-group" style="position: relative;">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Enter password" required>
+                    <span class="password-toggle" onclick="togglePassword()">SHOW</span>
+                </div>
+                
+                <div class="button-container">
+                    <button type="submit" class="btn btn-login">Login</button>
+                    <button type="button" class="btn btn-cancel" onclick="clearForm()">Clear</button>
+                </div>
+                
+                <div class="role-info">
+                    <h4>System Access Roles</h4>
+                    <p>Your role determines access permissions within the system. Contact the administrator if you need role changes or have login issues.</p>
+                </div>
+            </form>
+        </div>
+        
+        <div class="status-bar">
+            MotoBooster Sales & Inventory System v1.0 | © 2024
+        </div>
+    </div>
+    
+    <script>
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const toggleBtn = document.querySelector('.password-toggle');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleBtn.textContent = 'HIDE';
+            } else {
+                passwordInput.type = 'password';
+                toggleBtn.textContent = 'SHOW';
+            }
+        }
+        
+        function clearForm() {
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            document.getElementById('username').focus();
+        }
+        
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            // This is where you would normally validate credentials
+            // For demo purposes, just showing an alert
+            alert(`Login attempted with:\nUsername: ${username}\n\nIn a real system, this would validate against your database and assign the appropriate role.`);
+            
+            // In actual implementation, you would:
+            // 1. Send credentials to backend
+            // 2. Verify username/password
+            // 3. Retrieve user role
+            // 4. Redirect to appropriate dashboard based on role
+        }
+    </script>
+</body>
+</html>

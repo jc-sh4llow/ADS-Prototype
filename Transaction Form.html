@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Transaction Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #e8e8e8;
+            padding: 20px;
+        }
+        
+        .form-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #f0f0f0;
+            border: 2px solid #8b8b8b;
+            box-shadow: 3px 3px 8px rgba(0,0,0,0.3);
+        }
+        
+        .toolbar {
+            background: linear-gradient(to bottom, #f5f5f5, #d8d8d8);
+            border-bottom: 1px solid #999;
+            padding: 8px;
+            display: flex;
+            gap: 5px;
+        }
+        
+        .toolbar-btn {
+            padding: 6px 12px;
+            background: linear-gradient(to bottom, #ffffff, #e0e0e0);
+            border: 1px solid #999;
+            cursor: pointer;
+            font-size: 12px;
+            border-radius: 3px;
+        }
+        
+        .toolbar-btn:hover {
+            background: linear-gradient(to bottom, #f0f0f0, #d0d0d0);
+        }
+        
+        .form-title {
+            background: linear-gradient(to right, #0066cc, #004999);
+            color: white;
+            padding: 10px 15px;
+            font-size: 16px;
+            font-weight: bold;
+            border-bottom: 2px solid #003366;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-container {
+            height: 40px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-container img {
+            height: 100%;
+            width: auto;
+        }
+        
+        .form-body {
+            padding: 20px;
+            background: #f0f0f0;
+            position: relative;
+        }
+        
+        .watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0.08;
+            pointer-events: none;
+            z-index: 10;
+        }
+        
+        .watermark img {
+            width: 900px;
+            height: auto;
+            max-width: 90%;
+        }
+        
+        .section {
+            background: white;
+            border: 1px solid #999;
+            margin-bottom: 15px;
+            padding: 15px;
+        }
+        
+        .section-header {
+            background: linear-gradient(to bottom, #e8e8e8, #d0d0d0);
+            border: 1px solid #999;
+            padding: 8px 12px;
+            margin: -15px -15px 15px -15px;
+            font-weight: bold;
+            color: #333;
+            font-size: 13px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px 30px;
+            margin-bottom: 12px;
+        }
+        
+        .form-field {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .form-field label {
+            min-width: 120px;
+            font-size: 12px;
+            font-weight: 500;
+            color: #333;
+        }
+        
+        .form-field input,
+        .form-field select {
+            flex: 1;
+            padding: 5px 8px;
+            border: 1px solid #7f9db9;
+            background: white;
+            font-size: 12px;
+            height: 24px;
+        }
+        
+        .form-field input:focus,
+        .form-field select:focus {
+            outline: 2px solid #0066cc;
+            background: #ffffcc;
+        }
+        
+        .form-field input:disabled {
+            background: #e8e8e8;
+            color: #666;
+        }
+        
+        .lookup-btn {
+            padding: 3px 10px;
+            background: linear-gradient(to bottom, #ffffff, #e0e0e0);
+            border: 1px solid #999;
+            cursor: pointer;
+            font-size: 11px;
+            height: 24px;
+        }
+        
+        .detail-grid {
+            margin-top: 15px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            font-size: 12px;
+        }
+        
+        th {
+            background: linear-gradient(to bottom, #e8e8e8, #d0d0d0);
+            border: 1px solid #999;
+            padding: 8px;
+            text-align: left;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        td {
+            border: 1px solid #ccc;
+            padding: 6px 8px;
+        }
+        
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        
+        tr:hover {
+            background: #e6f2ff;
+        }
+        
+        .grid-input {
+            width: 100%;
+            border: none;
+            padding: 4px;
+            background: transparent;
+            font-size: 12px;
+        }
+        
+        .grid-input:focus {
+            background: #ffffcc;
+            outline: 1px solid #0066cc;
+        }
+        
+        .totals-section {
+            background: #f5f5f5;
+            border: 1px solid #999;
+            padding: 15px;
+            margin-top: 15px;
+        }
+        
+        .total-row {
+            display: flex;
+            justify-content: flex-end;
+            gap: 20px;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+        
+        .total-label {
+            font-weight: bold;
+            min-width: 150px;
+            text-align: right;
+        }
+        
+        .total-value {
+            min-width: 120px;
+            text-align: right;
+            padding: 4px 8px;
+            background: white;
+            border: 1px solid #999;
+        }
+        
+        .grand-total {
+            font-size: 14px;
+            color: #0066cc;
+            font-weight: bold;
+        }
+        
+        .button-bar {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+            padding: 15px;
+            background: #e8e8e8;
+            border-top: 1px solid #999;
+        }
+        
+        .action-btn {
+            padding: 8px 20px;
+            font-size: 13px;
+            font-weight: bold;
+            border: 1px solid #999;
+            cursor: pointer;
+            border-radius: 3px;
+            min-width: 100px;
+        }
+        
+        .btn-save {
+            background: linear-gradient(to bottom, #4CAF50, #45a049);
+            color: white;
+        }
+        
+        .btn-cancel {
+            background: linear-gradient(to bottom, #f44336, #da190b);
+            color: white;
+        }
+        
+        .btn-print {
+            background: linear-gradient(to bottom, #2196F3, #0b7dda);
+            color: white;
+        }
+        
+        .btn-new {
+            background: linear-gradient(to bottom, #ffffff, #e0e0e0);
+            color: #333;
+        }
+        
+        .status-bar {
+            background: #d8d8d8;
+            border-top: 1px solid #999;
+            padding: 6px 15px;
+            font-size: 11px;
+            display: flex;
+            justify-content: space-between;
+            color: #333;
+        }
+    </style>
+    <script>
+        function handleTransactionTypeChange() {
+            const transType = document.getElementById('transactionType').value;
+            const serviceRefField = document.getElementById('serviceRefField');
+            const motorcycleRow = document.getElementById('motorcycleInfoRow');
+            
+            // Show/hide service reference field
+            if (transType === 'service' || transType === 'both') {
+                serviceRefField.style.display = 'flex';
+                motorcycleRow.style.display = 'grid';
+            } else {
+                serviceRefField.style.display = 'none';
+                motorcycleRow.style.display = 'none';
+            }
+        }
+    </script>
+</head>
+<body>
+    <div class="form-container">
+        <div class="toolbar">
+            <button class="toolbar-btn">New</button>
+            <button class="toolbar-btn">Save</button>
+            <button class="toolbar-btn">Delete</button>
+            <button class="toolbar-btn">Query</button>
+            <button class="toolbar-btn">Print</button>
+            <button class="toolbar-btn">Exit</button>
+        </div>
+        
+        <div class="form-title">
+            <div class="logo-container">
+                <img src="https://r2.fivemanage.com/image/TAUKaDsVkPwH.jpg" alt="MotoBooster Logo">
+            </div>
+            Sales Transaction Form
+        </div>
+        
+        <div class="form-body">
+            <!-- Large Watermark Logo -->
+            <div class="watermark">
+                <img src="https://r2.fivemanage.com/image/TAUKaDsVkPwH.jpg" alt="MotoBooster Watermark">
+            </div>
+            
+            <!-- Header Section -->
+            <div class="section">
+                <div class="section-header">Transaction Header</div>
+                
+                <div class="form-row">
+                    <div class="form-field">
+                        <label>Transaction No:</label>
+                        <input type="text" value="TRX-2024-0001" disabled>
+                    </div>
+                    <div class="form-field">
+                        <label>Transaction Date:</label>
+                        <input type="date" value="2024-10-25">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-field">
+                        <label>Transaction Type:</label>
+                        <select id="transactionType" onchange="handleTransactionTypeChange()">
+                            <option value="parts">Parts Only</option>
+                            <option value="service">Service Only</option>
+                            <option value="both">Parts + Service</option>
+                        </select>
+                    </div>
+                    <div class="form-field" id="serviceRefField" style="display: none;">
+                        <label>Service Reference:</label>
+                        <input type="text" id="serviceRef" placeholder="SVC-2024-XXXX">
+                        <button class="lookup-btn">...</button>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-field">
+                        <label>Customer ID:</label>
+                        <input type="text" placeholder="Enter customer ID">
+                        <button class="lookup-btn">...</button>
+                    </div>
+                    <div class="form-field">
+                        <label>Customer Name:</label>
+                        <input type="text" placeholder="Auto-populated">
+                    </div>
+                </div>
+                
+                <div class="form-row" id="motorcycleInfoRow" style="display: none;">
+                    <div class="form-field">
+                        <label>Motorcycle Model:</label>
+                        <input type="text" id="motorcycleModel" placeholder="e.g., Honda CBR150R">
+                    </div>
+                    <div class="form-field">
+                        <label>Plate Number:</label>
+                        <input type="text" id="plateNumber" placeholder="e.g., ABC-1234">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-field">
+                        <label>Payment Method:</label>
+                        <select>
+                            <option>Cash</option>
+                            <option>Credit Card</option>
+                            <option>Debit Card</option>
+                            <option>Bank Transfer</option>
+                            <option>Check</option>
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label>Sales Person:</label>
+                        <select>
+                            <option>John Doe</option>
+                            <option>Jane Smith</option>
+                            <option>Mike Johnson</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-field">
+                        <label>Remarks:</label>
+                        <input type="text" placeholder="Optional notes">
+                    </div>
+                    <div class="form-field">
+                        <label>Status:</label>
+                        <select>
+                            <option>Pending</option>
+                            <option>Completed</option>
+                            <option>Cancelled</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Detail Section -->
+            <div class="section">
+                <div class="section-header">Transaction Details</div>
+                
+                <div class="detail-grid">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 50px;">Line</th>
+                                <th style="width: 80px;">Type</th>
+                                <th style="width: 120px;">Item Code</th>
+                                <th>Item Description</th>
+                                <th style="width: 100px;">Quantity</th>
+                                <th style="width: 100px;">Unit Price</th>
+                                <th style="width: 80px;">Disc Type</th>
+                                <th style="width: 100px;">Discount</th>
+                                <th style="width: 120px;">Line Total</th>
+                                <th style="width: 60px;">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>
+                                    <select class="grid-input" style="font-size: 11px;">
+                                        <option value="part" selected>Part</option>
+                                        <option value="service">Service</option>
+                                    </select>
+                                </td>
+                                <td><input class="grid-input" type="text" value="BRK-PAD-01"></td>
+                                <td><input class="grid-input" type="text" value="Brake Pads - Front Set"></td>
+                                <td><input class="grid-input" type="number" value="1"></td>
+                                <td><input class="grid-input" type="number" value="850.00"></td>
+                                <td>
+                                    <select class="grid-input">
+                                        <option value="none" selected>None</option>
+                                        <option value="percent">%</option>
+                                        <option value="amount">Amt</option>
+                                    </select>
+                                </td>
+                                <td><input class="grid-input" type="number" value="0"></td>
+                                <td style="text-align: right; font-weight: bold;">850.00</td>
+                                <td><button class="lookup-btn">Del</button></td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>
+                                    <select class="grid-input" style="font-size: 11px;">
+                                        <option value="part">Part</option>
+                                        <option value="service" selected>Service</option>
+                                    </select>
+                                </td>
+                                <td><input class="grid-input" type="text" value="SVC-BRK-001"></td>
+                                <td><input class="grid-input" type="text" value="Brake Pad Installation Labor"></td>
+                                <td><input class="grid-input" type="number" value="1"></td>
+                                <td><input class="grid-input" type="number" value="300.00"></td>
+                                <td>
+                                    <select class="grid-input">
+                                        <option value="none" selected>None</option>
+                                        <option value="percent">%</option>
+                                        <option value="amount">Amt</option>
+                                    </select>
+                                </td>
+                                <td><input class="grid-input" type="number" value="0"></td>
+                                <td style="text-align: right; font-weight: bold;">300.00</td>
+                                <td><button class="lookup-btn">Del</button></td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>
+                                    <select class="grid-input" style="font-size: 11px;">
+                                        <option value="part" selected>Part</option>
+                                        <option value="service">Service</option>
+                                    </select>
+                                </td>
+                                <td><input class="grid-input" type="text" value="OIL-10W40"></td>
+                                <td><input class="grid-input" type="text" value="Engine Oil 10W-40 Fully Synthetic"></td>
+                                <td><input class="grid-input" type="number" value="1"></td>
+                                <td><input class="grid-input" type="number" value="650.00"></td>
+                                <td>
+                                    <select class="grid-input">
+                                        <option value="none">None</option>
+                                        <option value="percent" selected>%</option>
+                                        <option value="amount">Amt</option>
+                                    </select>
+                                </td>
+                                <td><input class="grid-input" type="number" value="10"></td>
+                                <td style="text-align: right; font-weight: bold;">585.00</td>
+                                <td><button class="lookup-btn">Del</button></td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td>
+                                    <select class="grid-input" style="font-size: 11px;">
+                                        <option value="part">Part</option>
+                                        <option value="service" selected>Service</option>
+                                    </select>
+                                </td>
+                                <td><input class="grid-input" type="text" value="SVC-CHG-001"></td>
+                                <td><input class="grid-input" type="text" value="Oil Change Service"></td>
+                                <td><input class="grid-input" type="number" value="1"></td>
+                                <td><input class="grid-input" type="number" value="200.00"></td>
+                                <td>
+                                    <select class="grid-input">
+                                        <option value="none" selected>None</option>
+                                        <option value="percent">%</option>
+                                        <option value="amount">Amt</option>
+                                    </select>
+                                </td>
+                                <td><input class="grid-input" type="number" value="0"></td>
+                                <td style="text-align: right; font-weight: bold;">200.00</td>
+                                <td><button class="lookup-btn">Del</button></td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td>
+                                    <select class="grid-input" style="font-size: 11px;">
+                                        <option value="part" selected>Part</option>
+                                        <option value="service">Service</option>
+                                    </select>
+                                </td>
+                                <td><input class="grid-input" type="text" placeholder="Enter item code"></td>
+                                <td><input class="grid-input" type="text" placeholder="Item description"></td>
+                                <td><input class="grid-input" type="number" placeholder="0"></td>
+                                <td><input class="grid-input" type="number" placeholder="0.00"></td>
+                                <td>
+                                    <select class="grid-input">
+                                        <option value="none" selected>None</option>
+                                        <option value="percent">%</option>
+                                        <option value="amount">Amt</option>
+                                    </select>
+                                </td>
+                                <td><input class="grid-input" type="number" placeholder="0"></td>
+                                <td style="text-align: right;">0.00</td>
+                                <td><button class="lookup-btn">Add</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Totals Section -->
+            <div class="totals-section">
+                <div class="section-header" style="margin: -15px -15px 15px -15px;">Transaction Discounts & Totals</div>
+                
+                <div class="form-row" style="margin-bottom: 20px; padding-bottom: 15px; border-bottom: 2px solid #ccc;">
+                    <div class="form-field">
+                        <label>Overall Discount Type:</label>
+                        <select id="overallDiscType">
+                            <option value="none">None</option>
+                            <option value="percent">Percentage (%)</option>
+                            <option value="amount">Fixed Amount</option>
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label>Overall Discount Value:</label>
+                        <input type="number" id="overallDiscValue" value="0" placeholder="Enter discount">
+                    </div>
+                </div>
+                
+                <div class="total-row">
+                    <span class="total-label">Subtotal:</span>
+                    <span class="total-value">1,935.00</span>
+                </div>
+                <div class="total-row" style="color: #0066cc;">
+                    <span class="total-label">└─ Parts Subtotal:</span>
+                    <span class="total-value">1,435.00</span>
+                </div>
+                <div class="total-row" style="color: #0066cc;">
+                    <span class="total-label">└─ Service Subtotal:</span>
+                    <span class="total-value">500.00</span>
+                </div>
+                <div class="total-row">
+                    <span class="total-label">Item-Level Discount:</span>
+                    <span class="total-value">65.00</span>
+                </div>
+                <div class="total-row">
+                    <span class="total-label">Overall Discount:</span>
+                    <span class="total-value">0.00</span>
+                </div>
+                <div class="total-row">
+                    <span class="total-label">Total after Discounts:</span>
+                    <span class="total-value">1,870.00</span>
+                </div>
+                <div class="total-row">
+                    <span class="total-label">Tax (12%):</span>
+                    <span class="total-value">224.40</span>
+                </div>
+                <div class="total-row grand-total">
+                    <span class="total-label">GRAND TOTAL:</span>
+                    <span class="total-value">2,094.40</span>
+                </div>
+            </div>
+            
+            <!-- Action Buttons -->
+            <div class="button-bar">
+                <button class="action-btn btn-new">New Transaction</button>
+                <button class="action-btn btn-save">Save</button>
+                <button class="action-btn btn-print">Print</button>
+                <button class="action-btn btn-cancel">Cancel</button>
+            </div>
+        </div>
+        
+        <div class="status-bar">
+            <span>Record: 1 of 25</span>
+            <span>Mode: Edit</span>
+            <span>User: admin</span>
+        </div>
+    </div>
+</body>
+</html>
